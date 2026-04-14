@@ -1,0 +1,15 @@
+ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a1a; color: #e0e0e0; padding: 2rem; }
+        .module-container { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+        .module { background: #2d2d2d; border: 1px solid #444; border-radius: 8px; padding: 1rem; width: 280px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+        h2 { margin-top: 0; color: #4CAF50; font-size: 1.2rem; border-bottom: 1px solid #444; padding-bottom: 0.5rem; }
+        .control { margin-bottom: 1rem; }
+        label { display: block; font-size: 0.8rem; margin-bottom: 0.3rem; color: #aaa; }
+        input[type="range"], select { width: 100%; cursor: pointer; }
+        .value-display { font-family: monospace; color: #4CAF50; float: right; }
+        #start-btn { background: #4CAF50; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 4px; font-weight: bold; cursor: pointer; }
+        #start-btn:hover { background: #45a049; }
+        #stop-btn { background: #4CAF50; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 4px; font-weight: bold; cursor: pointer; }
+        #stop-btn:hover { background: #45a049; }
+        #viz-canvas, #freq-canvas { background: #000; width: 100%; height: 100px; border-radius: 4px; border: 1px solid #444; margin-top: 0.5rem; display: block; }
+        .viz-module { width: 575px; } /* Span two columns */
+        .hidden { display: none; }

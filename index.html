@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Audio Modular Synth</title>
+    <style>
+       
+    </style>
+</head>
+<body>`
+<div>
+    <h1>Modular Web Audio</h1>
+    <button id="start-btn">Play</button>
+    <div class="stop-btn">
+        <button id="start-btn">Play</button>
+    </div>
+ <button id="stop-btn">Play</button>
+    <div id="ui-root" class="hidden">
+        <div class="module-container">
+            <!-- Master Module -->
+            <div class="module" id="master-module">
+                <h2>Master</h2>
+                <div class="control">
+                    <label>Output Volume <span class="value-display" id="master-val">0.50</span></label>
+                    <input type="range" id="master-vol" min="0" max="1" step="0.01" value="1">
+                </div>
+            </div>
+            <!-- Visualizer Module -->
+            <div class="module viz-module" id="viz-module">
+                <h2>Analysis (Time & Frequency)</h2>
+                <div class="control">
+                    <label>Oscilloscope - TIME</label>
+                    <canvas id="viz-canvas"></canvas>
+                    <label style="margin-top: 0.5rem;">Spectrum (Frequency Domain)</label>
+                    <canvas id="freq-canvas"></canvas>
+                </div>
+            </div>
+
+              
+                
+
+            <!-- LFO  -->
+            <div class="module" id="lfo-module">
+                <h2>LFO 1</h2>
+                <div class="control">
+                    <label>Waveform</label>
+                    <select id="lfo-type">
+                        <option value="0">Sine</option>
+                        <option value="1">Square</option>
+                        <option value="2">Sawtooth</option>
+                        <option value="3">Triangle</option>
+                    </select>
+                </div>
+                <div class="control">
+                    <label>Rate <span class="value-display" id="lfo-rate-val">5.0Hz</span></label>
+                    <input type="range" id="lfo-rate" min="0.1" max="50" step="0.1" value="5">
+                </div>
+                <div class="control">
+                    <label>Depth <span class="value-display" id="lfo-depth-val">1.00</span></label>
+                    <input type="range" id="lfo-depth" min="0" max="20" step="0.1" value="1">
+                </div>
+                <div class="control" style="border-top: 1px solid #444; padding-top: 10px;">
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" id="lfo-auto-gate"> Sync Gate to LFO
+                    </label>
+                </div>
+            </div>
+            <!-- Filter Module -->
+            <div class="module" id="filter-module">
+                <h2>Low Pass</h2>
+                <div class="control">
+                    <label>Cutoff <span class="value-display" id="filter-freq-val">2000Hz</span></label>
+                    <input type="range" id="filter-freq" min="20" max="10000" step="1" value="2000">
+                </div>
+                <div class="control">
+                    <label>Resonance <span class="value-display" id="filter-q-val">0.71</span></label>
+                    <input type="range" id="filter-q" min="0.1" max="15" step="0.01" value="0.71">
+                </div>
+            </div>
+            <!-- Distortion Module -->
+            <div class="module" id="distortion-module">
+                <h2>Distortion</h2>
+                <div class="control">
+                    <label>Type</label>
+                    <select id="dist-type">
+                        <option value="0">Hard Clip</option>
+                        <option value="1" selected>Soft Clip</option>
+                        <option value="2">Wavefolder</option>
+                    </select>
+                </div>
+                <div class="control">
+                    <label>Drive <span class="value-display" id="dist-drive-val">1.0x</span></label>
+                    <input type="range" id="dist-drive" min="1" max="50" step="0.1" value="1">
+                </div>
+                <div class="control">
+                    <label>Mix <span class="value-display" id="dist-mix-val">0.50</span></label>
+                    <input type="range" id="dist-mix" min="0" max="1" step="0.01" value="0.5">
+                </div>
+                <div class="control" style="border-top: 1px solid #444; padding-top: 10px;">
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" id="lfo-to-dist"> Modulate Drive with LFO
+                    </label>
+                </div>
+            </div>
+            <!-- Oscillator Module -->
+            <div class="mod" id="osc-1">
+                <h2>Oscillator 1</h2>
+                <div class="control">
+                    <label>Waveform</label>
+                    <select id="osc-type">
+                        <option value="0">Sine</option>
+                        <option value="1">Square</option>
+                        <option value="2">Sawtooth</option>
+                        <option value="3">Triangle</option>
+                    </select>
+                </div>
+                <div class="control">
+                    <label>Frequency <span class="value-display" id="freq-val">440Hz</span></label>
+                    <input type="range" id="osc-freq" min="20" max="2000" step="1" value="440">
+                </div>
+                <div class="control" id="pw-control" style="display: none;">
+                    <label>Pulse Width <span class="value-display" id="pw-val">0.50</span></label>
+                    <input type="range" id="osc-pw" min="0.01" max="0.99" step="0.01" value="0.5">
+                </div>
+                  <div class="control">
+                    <label>Osc A Level <span class="value-display" id="mix-1-val">0.70</span></label>
+                    <input type="range" id="mix-osc-1" min="0" max="1" step="0.01" value="1">
+                </div>
+            </div>
+
+            <!-- Oscillator B mod -->
+            <div class="module" id="osc-2">
+                <h2>Oscillator 2</h2>
+                <div class="control">
+                    <label>Waveform</label>
+                    <select id="osc-type-2">
+                        <option value="0">Sine</option>
+                        <option value="1">Square</option>
+                        <option value="2">Sawtooth</option>
+                        <option value="3" selected>Triangle</option>
+                    </select>
+                </div>
+                <div class="control">
+                    <label>Frequency <span class="value-display" id="freq-val-2">220Hz</span></label>
+                    <input type="range" id="osc-freq-2" min="20" max="2000" step="1" value="220">
+                </div>
+                <div class="control" id="pw-control-2" style="display: none;">
+                    <label>Pulse Width <span class="value-display" id="pw-val-2">0.50</span></label>
+                    <input type="range" id="osc-pw-2" min="0.01" max="0.99" step="0.01" value="0.5">
+                </div>
+                <div class="control">
+                    <label>Osc B Level <span class="value-display" id="mix-2-val">0.70</span></label>
+                    <input type="range" id="mix-osc-2" min="0" max="1" step="0.01" value="1">
+                </div>
+            </div>
+
+            <!-- ADSR Module -->
+            <div class="module" id="adsr-1">
+                <h2>Envelope</h2>
+                <div class="control">
+                    <label>Attack <span class="value-display" id="env-a-val">0.10s</span></label>
+                    <input type="range" id="env-a" min="0.001" max="2" step="0.01" value="0.1">
+                </div>
+                <div class="control">
+                    <label>Decay <span class="value-display" id="env-d-val">0.20s</span></label>
+                    <input type="range" id="env-d" min="0.001" max="2" step="0.01" value="0.2">
+                </div>
+                <div class="control">
+                    <label>Sustain <span class="value-display" id="env-s-val">0.50</span></label>
+                    <input type="range" id="env-s" min="0" max="1" step="0.01" value="0.5">
+                </div>
+                <div class="control">
+                    <label>Release <span class="value-display" id="env-r-val">0.50s</span></label>
+                    <input type="range" id="env-r" min="0.001" max="4" step="0.01" value="0.5">
+                </div>
+                <div class="control">
+                    <button id="gate-btn" style="width: 100%; padding: 10px; background: #444; color: white; border: 1px solid #666; border-radius: 4px; cursor: pointer;">
+                        ENGAGE!!!!
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
